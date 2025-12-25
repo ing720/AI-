@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI宠物互动商店 - 你的萌宠伙伴</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+</head>
+<body>
+    <!-- 装饰性背景元素 -->
+    <div class="background-shapes">
+        <div class="shape"></div>
+        <div class="shape"></div>
+        <div class="shape"></div>
+        <div class="shape"></div>
+    </div>
+
+    <!-- 导航栏 -->
+    <header class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <i class="fas fa-paw"></i>
+                <span>AI宠物商店</span>
+            </div>
+            <nav class="nav-menu">
+                <a href="#home" class="nav-link active">首页</a>
+                <a href="#pets" class="nav-link">选择宠物</a>
+                <a href="#gallery" class="nav-link">图片库</a>
+                <a href="#encyclopedia" class="nav-link">知识百科</a>
+                <a href="#interaction" class="nav-link">互动区</a>
+                <a href="#usercenter" class="nav-link">用户中心</a>
+            </nav>
+            <button class="menu-toggle" id="menuToggle">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </header>
+
+    <!-- 主要内容区域 -->
+    <main>
+        <!-- 欢迎横幅 -->
+        <section id="home" class="hero-section">
+            <div class="hero-decoration"></div>
+            <div class="hero-decoration"></div>
+            <div class="hero-content">
+                <h1 class="hero-title">欢迎来到AI宠物互动商店</h1>
+                <p class="hero-subtitle">找到你最喜欢的萌宠伙伴，开启奇妙的互动之旅</p>
+                <button class="cta-button" onclick="scrollToSection('pets')">
+                    <i class="fas fa-dog"></i> 选择你的宠物
+                </button>
+            </div>
+        </section>
+
+        <!-- 宠物选择区域 -->
+        <section id="pets" class="pets-section">
+            <div class="container">
+                <h2 class="section-title">选择你的宠物伙伴</h2>
+                <div class="pets-grid" id="petsGrid">
+                    <!-- 宠物卡片将通过JavaScript动态生成 -->
+                </div>
+            </div>
+        </section>
+
+        <!-- 宠物详情模态框 -->
+        <div id="petModal" class="modal">
+            <div class="modal-content">
+                <span class="close-btn" onclick="closePetModal()">&times;</span>
+                <div id="modalPetDetails">
+                    <!-- 宠物详情将通过JavaScript动态填充 -->
+                </div>
+            </div>
+        </div>
+
+        <!-- 图片库区域 -->
+        <section id="gallery" class="gallery-section">
+            <div class="container">
+                <h2 class="section-title">萌宠图片库</h2>
+                <div class="gallery-grid" id="galleryGrid">
+                    <!-- 图片将通过JavaScript动态生成 -->
+                </div>
+            </div>
+        </section>
+
+        <!-- 互动区域 -->
+        <section id="interaction" class="interaction-section">
+            <div class="container">
+                <h2 class="section-title">互动区</h2>
+                <div class="interaction-container">
+                    <!-- 左侧：宠物显示和状态 -->
+                    <div class="interaction-left">
+                        <div class="pet-display" id="petDisplay">
+                            <div class="no-pet-selected">
+                                <i class="fas fa-hand-pointer"></i>
+                                <p>请先选择一个宠物伙伴</p>
+                            </div>
+                        </div>
+                        
+                        <div class="pet-status" id="petStatus">
+                            <h3>宠物状态</h3>
+                            <div class="status-bar">
+                                <div class="status-item">
+                                    <i class="fas fa-heart"></i>
+                                    <span>快乐值</span>
+                                    <div class="progress-bar">
+                                        <div class="progress-fill" id="happinessBar"></div>
+                                    </div>
+                                </div>
+                                <div class="status-item">
+                                    <i class="fas fa-drumstick-bite"></i>
+                                    <span>饱食度</span>
+                                    <div class="progress-bar">
+                                        <div class="progress-fill" id="hungerBar"></div>
+                                    </div>
+                                </div>
+                                <div class="status-item">
+                                    <i class="fas fa-bolt"></i>
+                                    <span>活力值</span>
+                                    <div class="progress-bar">
+                                        <div class="progress-fill" id="energyBar"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 每日签到 -->
+                        <div class="daily-checkin">
+                            <h3>每日签到</h3>
+                            <div class="checkin-content">
+                                <div id="checkInInfo" class="checkin-info"></div>
+                                <button id="checkInBtn" class="checkin-btn" onclick="dailyCheckIn()">立即签到</button>
+                                <div class="streak-info">
+                                    连续签到：<span id="streakDays">0</span> 天
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 右侧：狗狗对话小窗 -->
+                    <div class="interaction-right">
+                        <div class="pet-chat">
+                            <div class="chat-header">
+                                <h3><i class="fas fa-comments"></i> 和狗狗对话</h3>
+                            </div>
+                            <div class="chat-messages" id="chatMessages">
+                                <div class="message system">
+                                    <i class="fas fa-info-circle"></i>
+                                    <span>选择宠物后开始聊天吧！</span>
+                                </div>
+                            </div>
+                            <div class="chat-input">
+                                <input type="text" id="messageInput" placeholder="和狗狗说点什么..." maxlength="50">
+                                <button onclick="sendMessage()" class="send-btn">
+                                    <i class="fas fa-paper-plane"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 知识百科区域 -->
+        <section id="encyclopedia" class="encyclopedia-section">
+            <div class="container">
+                <h2 class="section-title">养宠知识百科</h2>
+                <div class="encyclopedia-intro">
+                    <p>专业的养宠知识，帮助你成为合格的宠物主人。从基础护理到训练技巧，全方位守护你的毛孩子。</p>
+                </div>
+                <div id="encyclopediaContent" class="encyclopedia-container">
+                    <!-- 内容将通过JavaScript动态生成 -->
+                </div>
+            </div>
+        </section>
+
+        <!-- 用户中心区域 -->
+        <section id="usercenter" class="usercenter-section">
+            <div class="container">
+                <div id="userCenterContent">
+                    <!-- 内容将通过JavaScript动态生成 -->
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- 页脚 -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2024 AI宠物互动商店. 用❤️制作</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script src="encyclopedia.js"></script>
+    <script src="usercenter.js"></script>
+</body>
+</html>

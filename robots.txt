@@ -1,0 +1,28 @@
+User-agent: *
+Allow: /
+
+# 社交媒体爬虫
+User-agent: Googlebot
+Allow: /
+
+User-agent: facebookexternalhit
+Allow: /
+
+User-agent: twitterbot
+Allow: /
+
+# 阻止无意义的爬虫
+User-agent: AhrefsBot
+Disallow: /
+
+User-agent: MJ12bot
+Disallow: /
+
+User-agent: DotBot
+Disallow: /
+
+# Sitemap位置
+Sitemap: https://aipetstore.com/sitemap.xml
+
+# 爬取延迟 (秒)
+Crawl-delay: 1

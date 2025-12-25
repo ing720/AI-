@@ -1,0 +1,26 @@
+{
+  "name": "ai-pet-store",
+  "version": "1.0.0",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build && pnpm run analyze",
+    "analyze": "rollup-plugin-visualizer",
+    "preview": "vite preview",
+    "optimize": "pnpm run build && gzip-size dist/js/*.js"
+  },
+  "dependencies": {
+    "vue": "^3.4.0",
+    "vue-router": "^4.2.0",
+    "gsap": "^3.12.0",
+    "@vueuse/motion": "^2.0.0"
+  },
+  "devDependencies": {
+    "vite": "^5.0.0",
+    "vite-plugin-pwa": "^0.17.0",
+    "vite-plugin-imagemin": "^0.6.0",
+    "vite-imagetools": "^7.0.0",
+    "rollup-plugin-visualizer": "^5.9.0",
+    "vite-plugin-externals": "^0.6.0",
+    "gzip-size": "^7.0.0"
+  }
+}
